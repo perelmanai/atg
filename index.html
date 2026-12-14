@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmetic Tensor Geometry Done Right · @perelman020306</title>
+<meta name="author" content="@perelman020306">
+<meta name="description" content="A free undergraduate introduction to arithmetic tensor geometry. Read all 17 chapters, with diagrams, problems, and worked solutions.">
+<meta name="theme-color" content="#0a1131">
+<link rel="canonical" href="https://perelmanai.github.io/atg/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230a1131'/%3E%3Cpath d='M5 33L18 6L35 28Z' stroke='%23e2fe79' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<meta property="og:type" content="book">
+<meta property="og:title" content="Arithmetic Tensor Geometry Done Right">
+<meta property="og:description" content="Distance, divisibility, and the cost of sharing a bit. A free 102-page undergraduate textbook by @perelman020306.">
+<meta property="og:url" content="https://perelmanai.github.io/atg/">
+<meta property="og:image" content="https://perelmanai.github.io/atg/share.png">
+<meta property="og:image:alt" content="Arithmetic Tensor Geometry Done Right, with a triangle woven from many straight lines.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@perelman020306">
+<meta name="twitter:image" content="https://perelmanai.github.io/atg/share.png">
+<style>
+*{box-sizing:border-box}html{--ink:#0a1131;--lime:#e2fe79;--soft:#bac6e1;--paper:#faf9f5;scroll-padding-top:24px}
+body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:0;padding:0}
+:focus-visible{outline:3px solid #f5814f;outline-offset:4px}svg{display:block}
+.wrap{width:min(88%,1184px);margin:auto}.dark{background:var(--ink);color:#fff}
+header,nav,.brand,.actions,.legend,.end,.tocHead{display:flex;align-items:center}header,.end,.legend,.tocHead{justify-content:space-between}
+header{height:82px;border-bottom:1px solid #ffffff29}
+nav{gap:32px;font-size:15px}nav a:hover,.end a:hover{text-decoration:underline;text-underline-offset:5px}
+.brand{font-size:24px;font-weight:bold;letter-spacing:-1px;gap:12px}
+.author{color:var(--lime)}.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(58px,6vw,88px) 0 clamp(64px,7vw,100px)}
+.kicker{font:600 12px/1.45 Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--soft);margin:0 0 24px}
+h1{font-size:clamp(44px,5.38vw,73px);letter-spacing:-.055em;margin:0;line-height:1.02}
+h1 em{display:block;color:var(--lime);font:italic 1.1em/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.046em}
+.sub{text-wrap:balance;font:normal clamp(19px,1.7vw,24px)/1.36 Georgia,serif;color:#e4e8f7;max-width:21em;margin:25px 0 33px}
+.actions{gap:12px;flex-wrap:wrap}
+.actions a{display:flex;align-items:center;justify-content:center;gap:11px;font-size:16px;line-height:1;font-weight:bold;padding:16px 22px;border-radius:7px;border:1px solid #8090b0}
+.actions a:first-child{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.actions a:hover{border-color:white;background:#fff;color:var(--ink)}
+.stats{font-size:14px;color:var(--soft);margin:16px 0 0}.stats span{padding:0 .48em}
+figure{margin:0 0 0 16px}
+#drawing{width:100%;height:auto}
+.handle{cursor:grab;touch-action:none;outline:none}.handle:active{cursor:grabbing}
+.handle:focus-visible .rim,.handle:hover .rim{stroke:#fff;stroke-width:4}
+.legend{gap:12px;color:var(--soft);font-size:14px;margin:15px 3% 0;flex-wrap:wrap}
+output{color:var(--lime);font-variant-numeric:tabular-nums}
+.legend button{border-bottom:1px solid #92a0c4}.legend button:hover{color:white}
+.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:50px;padding:65px 0 60px;border-bottom:1px solid #cfced0}
+h2{text-wrap:balance;font:normal clamp(36px,3.3vw,50px)/1.1 Georgia,serif;letter-spacing:-.034em;margin:0}
+.intro h2{max-width:9.2em}.copy{width:57%;font-size:18px;line-height:1.6;color:#333c57}.copy p{margin:0 0 .8em}.copy p:last-child{margin:0}
+.copy a,.jump{color:#3344ad;text-decoration:underline;text-underline-offset:3px}
+#contents{margin-top:58px}.tocHead{gap:20px}.tocHead p{margin:0;color:#555f75;font-size:15px}
+.groups{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;row-gap:54px;margin:43px 0 74px}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.28;margin:0;padding:0 0 16px;border-bottom:2px solid var(--ink)}
+h3 span{font:italic 23px Georgia,serif;color:#3e50b4;margin-right:12px}
+.row{align-items:baseline;display:flex;border-bottom:1px solid #d7dae0;gap:10px;padding:13px 0;font-size:16px;line-height:1.45}
+.row:hover{color:#3448ad;background:#eeeffa}
+.row small{font:normal 14px/1.5 monospace;color:#626b80;min-width:24px}
+.row small:last-child{margin-left:auto;text-align:right}
+footer{border-top:1px solid #d7dae0;padding:28px 0 36px;font-size:15px}
+@media(max-width:960px){.wrap{width:91%}.legend{margin-left:0;margin-right:0;font-size:13px;gap:6px}.actions a{padding:15px 16px}.hero{grid-template-columns:51% 49%}.sub{max-width:17em}.copy{font-size:17px}}
+@media(max-width:760px){.wrap{width:88%}header{height:66px}nav{font-size:14px;gap:19px}.brand{gap:7px;font-size:20px}.brand svg{width:29px}.hero{display:block;padding:46px 0 40px}.kicker{font-size:11px;margin-bottom:16px}h1{font-size:min(10.9vw,68px)}.sub{margin:19px 0 25px;font-size:20px;max-width:19em}.actions a{font-size:15px}.stats{font-size:13px}.stats span{padding:0 .25em}figure{margin:33px auto 0;max-width:490px}.intro,.tocHead{display:block}.intro{padding:40px 0}.intro h2{max-width:13em}.copy{width:auto;margin-top:22px}#contents{margin-top:39px}.tocHead p{margin-top:12px}.groups{grid-template-columns:1fr;margin:33px 0 55px;row-gap:38px}h3{font-size:19px}.row{font-size:15px}.legend{font-size:12px}}
+@media(max-width:390px){nav{gap:12px;font-size:13px}.actions a{padding:13px 11px;gap:7px;font-size:14px}.legend{font-size:11px}.stats{font-size:12px}}
+</style>
+</head>
+<body id="top">
+<main>
+<div class="dark"><div class="wrap">
+<header>
+<a class="brand" href="#top" aria-label="ATG home"><svg width="37" height="37" aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M4 38 18 5 40 32Z" stroke="#e2fe79"/><path d="M11 21.5 29 18.5 22 35Z" stroke="#57dad7"/><path d="M20 20 25.5 26.75 16.5 28.25Z" stroke="#ff905d"/></svg>ATG</a>
+<nav aria-label="Main"><a href="#contents">Contents</a><a class="author" href="https://x.com/perelman020306">@perelman020306 <svg viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:baseline" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a></nav>
+</header>
+<section class="hero" aria-labelledby="book">
+<div>
+<p class="kicker">An undergraduate introduction</p>
+<h1 id="book">Arithmetic<br>Tensor Geometry<br><em>Done Right</em></h1>
+<p class="sub">Distance, divisibility, and the cost of sharing a bit</p>
+<div class="actions">
+<a href="book.pdf">Read the book <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="book.pdf" download="Arithmetic-Tensor-Geometry-Done-Right.pdf">Download PDF <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></a>
+</div>
+<p class="stats">Free PDF <span>·</span> 102 pages <span>·</span> 17 chapters with solutions</p>
+</div>
+<figure>
+<svg id="drawing" viewBox="0 0 550 394" aria-labelledby="artTitle artDesc">
+<title id="artTitle">The cost of sharing a bit</title>
+<desc id="artDesc">Three readers form a triangle. Move a vertex by dragging it or using arrow keys. The cost is half the perimeter.</desc>
+<defs><pattern id="stripes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(43)"><path d="M1 0V22" stroke="#7cdecf" stroke-opacity=".21"/></pattern></defs>
+<rect width="550" height="394" fill="url(#stripes)"/>
+<polygon id="base" fill="#0a1131" points="48,352 504,296 237,27"/>
+<g id="threads" fill="none" stroke-width="1.5"><path stroke="#738dfe" d="M67.0,349.667L492.875,284.792"/>
+<path stroke="#f99064" d="M492.875,284.792L229.125,40.542"/>
+<path stroke="#48faea" d="M229.125,40.542L67.0,349.667"/>
+<path stroke="#7192fe" d="M86.0,347.333L481.75,273.583"/>
+<path stroke="#f48f6a" d="M481.75,273.583L221.25,54.083"/>
+<path stroke="#50f6e4" d="M221.25,54.083L86.0,347.333"/>
+<path stroke="#6e97fd" d="M105.0,345.0L470.625,262.375"/>
+<path stroke="#ee8f71" d="M470.625,262.375L213.375,67.625"/>
+<path stroke="#58f1de" d="M213.375,67.625L105.0,345.0"/>
+<path stroke="#6c9cfc" d="M124.0,342.667L459.5,251.167"/>
+<path stroke="#e88f78" d="M459.5,251.167L205.5,81.167"/>
+<path stroke="#60ecd8" d="M205.5,81.167L124.0,342.667"/>
+<path stroke="#6aa1fc" d="M143.0,340.333L448.375,239.958"/>
+<path stroke="#e28e7f" d="M448.375,239.958L197.625,94.708"/>
+<path stroke="#68e8d1" d="M197.625,94.708L143.0,340.333"/>
+<path stroke="#68a6fb" d="M162.0,338.0L437.25,228.75"/>
+<path stroke="#dc8e86" d="M437.25,228.75L189.75,108.25"/>
+<path stroke="#70e3cb" d="M189.75,108.25L162.0,338.0"/>
+<path stroke="#66abfb" d="M181.0,335.667L426.125,217.542"/>
+<path stroke="#d78e8c" d="M426.125,217.542L181.875,121.792"/>
+<path stroke="#78dfc5" d="M181.875,121.792L181.0,335.667"/>
+<path stroke="#63b0fa" d="M200.0,333.333L415.0,206.333"/>
+<path stroke="#d18d93" d="M415.0,206.333L174.0,135.333"/>
+<path stroke="#80dabf" d="M174.0,135.333L200.0,333.333"/>
+<path stroke="#61b5f9" d="M219.0,331.0L403.875,195.125"/>
+<path stroke="#cb8d9a" d="M403.875,195.125L166.125,148.875"/>
+<path stroke="#88d5b9" d="M166.125,148.875L219.0,331.0"/>
+<path stroke="#5fbaf9" d="M238.0,328.667L392.75,183.917"/>
+<path stroke="#c68da0" d="M392.75,183.917L158.25,162.417"/>
+<path stroke="#90d1b3" d="M158.25,162.417L238.0,328.667"/>
+<path stroke="#5dbff8" d="M257.0,326.333L381.625,172.708"/>
+<path stroke="#c08ca7" d="M381.625,172.708L150.375,175.958"/>
+<path stroke="#98ccad" d="M150.375,175.958L257.0,326.333"/>
+<path stroke="#5ac4f8" d="M276.0,324.0L370.5,161.5"/>
+<path stroke="#ba8cae" d="M370.5,161.5L142.5,189.5"/>
+<path stroke="#a0c8a6" d="M142.5,189.5L276.0,324.0"/>
+<path stroke="#58c8f7" d="M295.0,321.667L359.375,150.292"/>
+<path stroke="#b48cb5" d="M359.375,150.292L134.625,203.042"/>
+<path stroke="#a7c3a0" d="M134.625,203.042L295.0,321.667"/>
+<path stroke="#56cdf6" d="M314.0,319.333L348.25,139.083"/>
+<path stroke="#ae8bbc" d="M348.25,139.083L126.75,216.583"/>
+<path stroke="#afbe9a" d="M126.75,216.583L314.0,319.333"/>
+<path stroke="#54d2f6" d="M333.0,317.0L337.125,127.875"/>
+<path stroke="#a98bc2" d="M337.125,127.875L118.875,230.125"/>
+<path stroke="#b7ba94" d="M118.875,230.125L333.0,317.0"/>
+<path stroke="#52d7f5" d="M352.0,314.667L326.0,116.667"/>
+<path stroke="#a38bc9" d="M326.0,116.667L111.0,243.667"/>
+<path stroke="#bfb58e" d="M111.0,243.667L352.0,314.667"/>
+<path stroke="#4fdcf4" d="M371.0,312.333L314.875,105.458"/>
+<path stroke="#9d8ad0" d="M314.875,105.458L103.125,257.208"/>
+<path stroke="#c7b088" d="M103.125,257.208L371.0,312.333"/>
+<path stroke="#4de1f4" d="M390.0,310.0L303.75,94.25"/>
+<path stroke="#988ad6" d="M303.75,94.25L95.25,270.75"/>
+<path stroke="#cfac82" d="M95.25,270.75L390.0,310.0"/>
+<path stroke="#4be6f3" d="M409.0,307.667L292.625,83.042"/>
+<path stroke="#928add" d="M292.625,83.042L87.375,284.292"/>
+<path stroke="#d7a77c" d="M87.375,284.292L409.0,307.667"/>
+<path stroke="#49ebf2" d="M428.0,305.333L281.5,71.833"/>
+<path stroke="#8c89e4" d="M281.5,71.833L79.5,297.833"/>
+<path stroke="#dfa276" d="M79.5,297.833L428.0,305.333"/>
+<path stroke="#47f0f2" d="M447.0,303.0L270.375,60.625"/>
+<path stroke="#8689eb" d="M270.375,60.625L71.625,311.375"/>
+<path stroke="#e79e6f" d="M71.625,311.375L447.0,303.0"/>
+<path stroke="#44f5f1" d="M466.0,300.667L259.25,49.417"/>
+<path stroke="#8089f2" d="M259.25,49.417L63.75,324.917"/>
+<path stroke="#ef9969" d="M63.75,324.917L466.0,300.667"/>
+<path stroke="#42faf1" d="M485.0,298.333L248.125,38.208"/>
+<path stroke="#7b88f8" d="M248.125,38.208L55.875,338.458"/>
+<path stroke="#f79563" d="M55.875,338.458L485.0,298.333"/></g>
+<polygon id="edge" fill="none" points="48,352 504,296 237,27" stroke="#e2fe79" stroke-width="2.4"/>
+<g class="handle" tabindex="0" role="group" data-x="48" data-y="352" transform="translate(48 352)"><circle fill="transparent" r="24"/><circle class="rim" fill="#0a1131" stroke="#e2fe79" stroke-width="2" r="10"/><circle fill="#ff905d" r="5.3"/></g>
+<g class="handle" tabindex="0" role="group" data-x="504" data-y="296" transform="translate(504 296)"><circle fill="transparent" r="24"/><circle class="rim" fill="#0a1131" stroke="#e2fe79" stroke-width="2" r="10"/><circle fill="#ff905d" r="5.3"/></g>
+<g class="handle" tabindex="0" role="group" data-x="237" data-y="27" transform="translate(237 27)"><circle fill="transparent" r="24"/><circle class="rim" fill="#0a1131" stroke="#e2fe79" stroke-width="2" r="10"/><circle fill="#ff905d" r="5.3"/></g>
+</svg>
+<figcaption class="legend"><span id="drag">Drag a vertex</span><span>Cost = <output id="cost" aria-live="polite">6.07</output> units</span><button type="button" id="reset">Reset</button></figcaption>
+</figure>
+</section>
+</div></div>
+<div class="wrap">
+<section class="intro">
+<h2>What does it cost to share a bit?</h2>
+<div class="copy"><p>Two readers already share a bit. Where can a third reader stand without increasing its geometric cost? Move a corner of the triangle onto the opposite side. The cost is half the perimeter, so it falls to the length of that side.</p>
+<p>The book starts with linear algebra and elementary calculus. You’ll build tensors, learn how divisibility constrains them, and follow the role they play in number theory. The last four chapters outline arguments from the <a href="book.pdf#page=100">cited preprints</a>.</p></div>
+</section>
+<section id="contents">
+<div class="tocHead"><h2>Contents</h2><p>Choose a chapter to open it in the PDF.</p></div>
+<div class="groups"><section><h3><span>I</span>Tensor geometry</h3>
+<a class="row" href="book.pdf#page=7"><small>01</small><span>Tensors and local maps</span><small>7</small></a>
+<a class="row" href="book.pdf#page=12"><small>02</small><span>Flattenings and cut rank</span><small>12</small></a>
+<a class="row" href="book.pdf#page=16"><small>03</small><span>Constructing tensors</span><small>16</small></a>
+<a class="row" href="book.pdf#page=20"><small>04</small><span>Mean width and perimeter</span><small>20</small></a>
+<a class="row" href="book.pdf#page=24"><small>05</small><span>The asymptotic spectrum of tensors</span><small>24</small></a>
+<a class="row" href="book.pdf#page=28"><small>06</small><span>Moving and copying labels</span><small>28</small></a>
+<a class="row" href="book.pdf#page=33"><small>07</small><span>Choosing a placement</span><small>33</small></a></section>
+<section><h3><span>II</span>Arithmetic restrictions</h3>
+<a class="row" href="book.pdf#page=37"><small>08</small><span>Norm and divisibility errors</span><small>37</small></a>
+<a class="row" href="book.pdf#page=41"><small>09</small><span>The two-error theorem</span><small>41</small></a>
+<a class="row" href="book.pdf#page=45"><small>10</small><span>Modular comparison</span><small>45</small></a>
+<a class="row" href="book.pdf#page=51"><small>11</small><span>Field traces and arithmetic transfer</span><small>51</small></a>
+<a class="row" href="book.pdf#page=55"><small>12</small><span>Arithmetic bounds on slice rank</span><small>55</small></a>
+<a class="row" href="book.pdf#page=59"><small>13</small><span>Heights and adelic comparison</span><small>59</small></a></section>
+<section><h3><span>III</span>Applications to number theory</h3>
+<a class="row" href="book.pdf#page=65"><small>14</small><span>The Leopoldt and Gross–Kuz’min conjectures</span><small>65</small></a>
+<a class="row" href="book.pdf#page=70"><small>15</small><span>The <i>abc</i> conjecture</span><small>70</small></a>
+<a class="row" href="book.pdf#page=74"><small>16</small><span>The Riemann hypothesis</span><small>74</small></a>
+<a class="row" href="book.pdf#page=78"><small>17</small><span>Schanuel’s conjecture and odd zeta values</span><small>78</small></a></section>
+<section><h3>Study resources</h3>
+<a class="row" href="book.pdf#page=5"><span>The cost of sharing a bit</span><small>5</small></a>
+<a class="row" href="book.pdf#page=6"><span>Notation and prerequisites</span><small>6</small></a>
+<a class="row" href="book.pdf#page=82"><span>Hints for the construction chapters</span><small>82</small></a>
+<a class="row" href="book.pdf#page=83"><span>Worked solutions</span><small>83</small></a>
+<a class="row" href="book.pdf#page=100"><span>Source notes and further reading</span><small>100</small></a>
+<a class="row" href="book.pdf#page=102"><span>Subject index</span><small>102</small></a></section></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap end"><a class="jump" href="https://x.com/perelman020306">@perelman020306 <svg viewBox="0 0 16 16" width="12" height="12" style="display:inline-block;vertical-align:baseline" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const drawing=document.getElementById('drawing')
+const handles=[...drawing.querySelectorAll('.handle')]
+const points=handles.map(h=>[+h.dataset.x,+h.dataset.y])
+const initial=points.map(p=>p.slice())
+const paths=[...drawing.querySelectorAll('#threads path')]
+const output=document.getElementById('cost')
+function update(){
+ const coords=points.join(' ')
+ drawing.querySelector('#base').setAttribute('points',coords)
+ drawing.querySelector('#edge').setAttribute('points',coords)
+ let total=0
+ points.forEach(([x,y],i)=>{
+   const [u,v]=points[(i+1)%3]
+   total+=Math.hypot(x-u,y-v)
+   handles[i].setAttribute('transform','translate('+x+' '+y+')')
+   handles[i].setAttribute('aria-label','Reader '+('ABC'[i])+'. Use arrow keys to move. Position '+Math.round(x)+', '+Math.round(y))
+ })
+ paths.forEach((el,i)=>{
+   const t=(Math.floor(i/3)+1)/24
+   const p=points.map(([x,y],k)=>[x+t*(points[(k+1)%3][0]-x),y+t*(points[(k+1)%3][1]-y)])
+   el.setAttribute('d','M'+p[i%3]+'L'+p[(i+1)%3])
+ })
+ output.value=(total/200).toFixed(2)
+}
+function move(i,x,y,snap){
+ x=Math.max(19,Math.min(531,x))
+ y=Math.max(19,Math.min(375,y))
+ const [a,b]=points[(i+1)%3], [u,v]=points[(i+2)%3]
+ const dx=u-a, dy=v-b
+ const t=((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)
+ if(snap&&t>=0&&t<=1&&Math.hypot(x-a-t*dx,y-b-t*dy)<6){
+   x=a+t*dx
+   y=b+t*dy
+ }
+ points[i]=[x,y]
+ update()
+}
+handles.forEach((el,i)=>{
+ el.addEventListener('pointerdown',e=>{if(e.button===0)el.setPointerCapture(e.pointerId)})
+ el.addEventListener('pointermove',e=>{
+  if(!el.hasPointerCapture(e.pointerId))return
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(drawing.getScreenCTM().inverse())
+  move(i,p.x,p.y,true)
+ })
+ el.addEventListener('keydown',e=>{
+  const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+  if(!dir)return
+  e.preventDefault()
+  const step=e.shiftKey?1:6
+  move(i,points[i][0]+step*dir[0],points[i][1]+step*dir[1],false)
+ })
+})
+document.getElementById('reset').onclick=()=>{initial.forEach((p,i)=>points[i]=p.slice());update()}
+update()
+
+</script>
+</body></html>
